@@ -27,6 +27,7 @@ run 'Love To Color' "$games/love-to-color" 'npm test'
 run 'Quiet Words' "$games/quiet-words" 'npm test && npx playwright test'
 run 'Momahjong' "$games/momahjong" 'npm test'
 run 'Quiet Numbers' "$games/quiet-numbers" 'npm test'
+run 'Sort It' "$games/sort-it" 'npm test'
 
 echo
 if [ ${#failed[@]} -eq 0 ]; then

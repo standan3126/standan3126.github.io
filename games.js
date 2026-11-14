@@ -71,4 +71,13 @@ self.GAMES = [
     color: '#d8c79a',
     status: 'ready',
   },
+  {
+    id: 'sort-it',
+    name: 'Sort It',
+    path: '/sort-it/',
+    blurb: 'Pour the colours until every tube holds just one.',
+    icon: '🧪',
+    color: '#9bb7d4',
+    status: 'ready',
+  },
 ]

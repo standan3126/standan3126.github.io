@@ -231,6 +231,20 @@ const CATALOGUE = [
       { id: 'mathbash-quiz-card', name: 'Pop Quiz start card', made: 'CSS', capture: { steps: [['#open-mathbash'], ['#mathbash-mode .level-row >> nth=1'], ['#play'], ['#mb-rules']], selector: '#mb-card .done-card' } },
     ],
   },
+  {
+    game: 'sort-it',
+    name: 'Sort It (Pour)',
+    repo: 'sort-it',
+    path: '/sort-it/',
+    tokens: ['--bg', '--ink', '--soft', '--panel-solid', '--line'],
+    items: [
+      { id: 'game-card', name: 'Pour card on the launch page', made: 'CSS', capture: { selector: '#card-pour' } },
+      { id: 'board', name: 'Pour play screen (whole screen)', made: 'canvas: white-outlined tubes, liquid layers', capture: { steps: [['#play', 1200], ['#rules']], selector: 'body', viewport: true }, scales: true, notes: 'Tubes are drawn in code and size to the screen (up to 14 on a level). Glass: white outline, black inside. Liquids: 12 bright colours (red #ff2d3d, blue #2f6bff, yellow #ffe100, green #00b84a, purple #9b3dff, orange #ff8a00, cyan #00e5ff, pink #ffa3c4, lime #7dff1a, magenta #ff2fd0, white #f4f4f4, brown #a0582a). A finished tube glows in its colour. Colour marks (a Settings option): circle, star, square, plus, cross, triangle, ring, heart, diamond, bars, two dots, moon. Night lays a warm filter over everything instead of new colours.' },
+      { id: 'tool-undo', name: 'Undo tool (with undos left)', made: 'SVG arrow + text', capture: { steps: [['#play', 1200], ['#rules']], selector: '#undo' } },
+      { id: 'tool-restart', name: 'Restart tool', made: 'SVG arrow + text', capture: { steps: [['#play', 1200], ['#rules']], selector: '#restart' } },
+      { id: 'rules', name: 'Rules card', made: 'CSS', capture: { steps: [['#play', 1200], ['#rules'], ['.hub-help']], selector: '#rules .card' } },
+    ],
+  },
 ]
 
 // --- Capturing ---------------------------------------------------------------------------------

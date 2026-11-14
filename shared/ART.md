@@ -283,3 +283,23 @@ Repo `quiet_numbers`. Colours each look uses now (the page's theme tokens):
 | `sumcross-tile` | Book tile: Sum Cross | CSS | 113×159 | 339×477 |  |
 | `sumcross-board` | Sum Cross play screen (whole screen) | CSS boxes | 390×844 | 1170×2532 | Boxes: number (blank or printed), sign (+ − × ÷ = √, tinted), dark hole, squared (² in the corner). Box lines 2 px. Boxes scale with the zoom. |
 | `sumcross-bank-tile` | Number bank tile | CSS + text | 70×48 | 210×144 |  |
+
+## Sort It (Pour)
+
+Repo `sort-it`. Colours each look uses now (the page's theme tokens):
+
+| Token | Day | Night |
+|---|---|---|
+| `--bg` | #000000 | #000000 |
+| `--ink` | #ffffff | #ffffff |
+| `--soft` | #a7a7a7 | #a7a7a7 |
+| `--panel-solid` | #1c1c1e | #22140a |
+| `--line` | rgba(255, 255, 255, 0.18) | rgba(255, 255, 255, 0.18) |
+
+| Id | What | Made of now | On screen (CSS px) | Draw at | Notes |
+|---|---|---|---|---|---|
+| `game-card` | Pour card on the launch page | CSS | 358×113 | 1074×339 |  |
+| `board` | Pour play screen (whole screen) | canvas: white-outlined tubes, liquid layers | 390×844 | 1170×2532 (scales) | Tubes are drawn in code and size to the screen (up to 14 on a level). Glass: white outline, black inside. Liquids: 12 bright colours (red #ff2d3d, blue #2f6bff, yellow #ffe100, green #00b84a, purple #9b3dff, orange #ff8a00, cyan #00e5ff, pink #ffa3c4, lime #7dff1a, magenta #ff2fd0, white #f4f4f4, brown #a0582a). A finished tube glows in its colour. Colour marks (a Settings option): circle, star, square, plus, cross, triangle, ring, heart, diamond, bars, two dots, moon. Night lays a warm filter over everything instead of new colours. |
+| `tool-undo` | Undo tool (with undos left) | SVG arrow + text | 133×52 | 399×156 |  |
+| `tool-restart` | Restart tool | SVG arrow + text | 132×52 | 396×156 |  |
+| `rules` | Rules card | CSS | 340×632 | 1020×1896 |  |

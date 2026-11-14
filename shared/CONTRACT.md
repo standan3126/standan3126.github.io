@@ -4,7 +4,7 @@ What GameHub gives every game, and what a game must do to plug in. Every game in
 it, and every change to the toolbox keeps it. If a game needs something the contract doesn't
 allow, change the contract first (and the toolbox with it), not just the game.
 
-Contract version: **2** (2026-10-30), for toolbox `shared/v1/`.
+Contract version: **4** (2026-11-13), for toolbox `shared/v1/`.
 
 ## 1. What GameHub gives every game
 
@@ -45,7 +45,10 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
    (Quiet Words) gives `placeNature` and `defaults: { nature: null }`; the player's own mix,
    or GameHub's, still wins.
 4. **Have a warm night look.** Night uses warm light only (no blue), set through `data-theme` and
-   the `--hub-*` colours, and follows `panel.night` (Night, or Auto at night).
+   the `--hub-*` colours, and follows `panel.night` (Night, or Auto at night). A game with
+   one look (The Wandering Box, always at night; Sort It, always black) may instead honour
+   `panel.night` by laying a warm amber filter that cancels blue light over the whole screen
+   (canvas and 3D scene included); the Settings panel, drawn above it, turns warm on its own.
 5. **Keep saved data under its own name.** All games share one web address, so they share one
    storage area. A game:
    - saves small values only through `gameStore('<id>')` (keys start with `<id>:`);
@@ -62,7 +65,14 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
    random-prize rewards, or flashing. Stakes inside a level are welcome (a mistake may cost
    time, a mark on the result or a restart of that level), but never saves, levels reached or
    anything already earned. Sound goes through the toolbox `Sound` and pauses when the app is
-   hidden.
+   hidden. **Every game says its kind** in its brief:
+   - **Cozy:** nothing to lose, no way to fail (Calm Bubbles, Melody Garden, Love To Color).
+   - **Challenge:** challenging but never hard and frustrating. A level can be lost or get
+     stuck and must be started again; help can be limited or left out (Pour: 5 undos, no
+     hints); a clock may count the time played. A fresh start of the level is always free,
+     so there's always a way forward. A countdown that ends a level only if the user puts it
+     in the brief.
+   Both kinds keep everything else in this rule.
 10. **Sends nothing anywhere** and loads nothing from other servers while playing. Borrowed code,
     art and sounds are copied in, permissively licensed, and listed in `CREDITS.md`.
 11. **Has tests** that `npm test` runs, against a local copy of the toolbox (`HUB_DIR` or
@@ -70,6 +80,10 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
 12. **Lists its art.** Every icon, button, tile, sprite and picture is in `ART.md` with its size,
     what it's made of and its day/night colours, and on a sprite sheet: the game adds its section
     to `tools/art/art-kit.mjs` before it launches. New art may replace any piece one at a time.
+13. **The user plays it in the phone preview first.** Every new game, and every change to a
+    game, is played by the user on this computer in the phone preview (`hub/tools/phone.html`,
+    opened through the game's local server, e.g. `npm run serve`) before it is published or put
+    on any phone. Nothing reaches a phone that hasn't been tried there.
 
 ## 3. How the toolbox changes
 
@@ -94,10 +108,19 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
 | `love-to-color` | Love To Color | `love-to-color` | `love-to-color:*` |
 | `quiet-words` | Quiet Words | `quiet_words` | `quiet-words:*` (settings) and its own IndexedDB database `quiet-words` (progress, albums, photos). Saves in the shared default database were moved there on 2026-10-28. |
 | `quiet-numbers` | Quiet Numbers (Sudoku, Sum Cross) | `quiet_numbers` | `quiet-numbers:*` (`save`, Sudoku's `book-easy` … `book-expert`, Sum Cross's `book-sumcross-easy` …, `my-settings`). No hidden set-progress tools: every puzzle is open to play, so nothing needs setting by hand |
+| `escape` | The Wandering Box (workshop, not launched) | `escape` (to be made) | `escape:*` |
+| `sort-it` | Sort It (Pour) | `sort-it` | `sort-it:*` (`pour`: level reached, best result per level, the level being played; `seen-rules`; `my-settings`) |
 | `momahjong` | Momahjong | `momahjong` | `momahjong:*` (since 2026-10-28; everyone started over). The old `momajong` site's `jadeSanctuary_*` saves are left alone. |
 
 ## 5. Log
 
+- 2026-11-13, version 4 (user): rule 9 says every game is **Cozy** or **Challenge** ("challenging
+  but not hard and frustrating"); rule 13: every game and change is played in the phone preview
+  on the computer before any phone; rule 4 names Sort It (always black) as a one-look game that
+  may use the warm filter. Id `sort-it` reserved (Sort It, sorting games; Pour first).
+- 2026-11-13, version 3: rule 4 lets a game with one look (always at night) honour night with a
+  warm amber blue-light filter instead of a second look. Id `escape` reserved (The Wandering
+  Box).
 - 2026-10-30, version 2: rule 9 allows stakes inside a level (user: calm is not boring).
   Toolbox additions (v1, games without them unchanged; test-all passed): `tapToStart({ choices })`,
   `gameFrame({ onHelp })`, `book.js`/`book.css`, and `PATTERNS.md`. `tools/test-all.sh` now runs
