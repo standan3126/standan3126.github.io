@@ -77,8 +77,8 @@ Repo `standan3126.github.io (shared/v1)`. Colours each look uses now (the page's
 
 | Id | What | Made of now | On screen (CSS px) | Draw at | Notes |
 |---|---|---|---|---|---|
-| `tap-to-start` | Tap to Start card (with the Finger / Stylus question) | CSS | 342×234 | 1026×702 |  |
-| `start-choice` | A choice on the start card | CSS | 138×84 | 414×252 |  |
+| `tap-to-start` | Tap to Start card | CSS | 285×197 | 855×591 |  |
+| `start-button` | Tap to Start button | CSS | 146×48 | 438×144 |  |
 | `corner-hub` | Hub button (top left, launch page) | SVG in code (kit.js ICONS.hub) + text | 88×44 | 264×132 | Icon drawn in a 24×24 box, 2 px lines. |
 | `corner-gear` | Settings gear (top right, every page) | SVG in code (kit.js ICONS.gear) | 44×44 | 132×132 | Never moves or changes look. |
 | `launch-play` | Play button (bottom, the main action) | CSS | 340×64 | 1020×192 |  |
@@ -184,7 +184,7 @@ Repo `quiet_words`. Colours each look uses now (the page's theme tokens):
 | Id | What | Made of now | On screen (CSS px) | Draw at | Notes |
 |---|---|---|---|---|---|
 | `home` | Home with painted scenery (whole screen) | SVG drawn in code (src/theme/places: coast, desert, forest, meadow, mountain, night sky) | 390×844 | 1170×2532 | The scenery is drawn by code for each place, full screen (up to 430×932 CSS px = 1290×2796 to draw). Little animals float over it. |
-| `sprite-bird` | Bird | SVG in code | 23×12 | 69×36 |  |
+| `sprite-bird` | Bird | SVG in code | 23×12 | 69×36 | Day only: the night sky has fireflies instead. |
 | `sprite-bee` | Bee | SVG in code | 27×22 | 81×66 |  |
 | `sprite-fluff` | Dandelion fluff | SVG in code | 17×17 | 51×51 |  |
 | `level` | A level (whole screen) | CSS + SVG wheel | 390×844 | 1170×2532 |  |
@@ -283,6 +283,17 @@ Repo `quiet_numbers`. Colours each look uses now (the page's theme tokens):
 | `sumcross-tile` | Book tile: Sum Cross | CSS | 113×159 | 339×477 |  |
 | `sumcross-board` | Sum Cross play screen (whole screen) | CSS boxes | 390×844 | 1170×2532 | Boxes: number (blank or printed), sign (+ − × ÷ = √, tinted), dark hole, squared (² in the corner). Box lines 2 px. Boxes scale with the zoom. |
 | `sumcross-bank-tile` | Number bank tile | CSS + text | 70×48 | 210×144 |  |
+| `mathbash-card` | Math Bash card on the launch page (open) | CSS | 358×665 | 1074×1995 |  |
+| `mathbash-chip` | Category choice (Addition ... Random) | CSS | 95×44 | 285×132 |  |
+| `mathbash-mode` | Test / Pop Quiz choice | CSS | 154×58 | 462×174 |  |
+| `mathbash-tile` | Book tile: a test (lined paper, the grade in red once handed in) | CSS | 113×159 | 339×477 |  |
+| `mathbash-test` | A test question (whole screen) | CSS + text | 390×844 | 1170×2532 |  |
+| `mathbash-key` | Keypad key | CSS + text | 117×60 | 351×180 |  |
+| `mathbash-key-delete` | Keypad delete key | text glyph ⌫ | 117×60 | 351×180 |  |
+| `mathbash-key-next` | Keypad Next key | CSS + text | 117×60 | 351×180 |  |
+| `mathbash-review` | Review sheet (whole screen) | CSS | 390×844 | 1170×2532 |  |
+| `mathbash-marked` | The marked test with its grade (whole screen) | CSS + text (✓ ✗ glyphs) | 390×844 | 1170×2532 | The grade letter is written in a handwriting font, red like a teacher's pencil. |
+| `mathbash-quiz-card` | Pop Quiz start card | CSS | 342×314 | 1026×942 |  |
 
 ## Sort It (Pour)
 
