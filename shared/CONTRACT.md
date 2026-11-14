@@ -4,7 +4,7 @@ What GameHub gives every game, and what a game must do to plug in. Every game in
 it, and every change to the toolbox keeps it. If a game needs something the contract doesn't
 allow, change the contract first (and the toolbox with it), not just the game.
 
-Contract version: **4** (2026-11-13), for toolbox `shared/v1/`.
+Contract version: **5** (2026-11-13), for toolbox `shared/v1/`.
 
 ## 1. What GameHub gives every game
 
@@ -72,7 +72,11 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
      hints); a clock may count the time played. A fresh start of the level is always free,
      so there's always a way forward. A countdown that ends a level only if the user puts it
      in the brief.
-   Both kinds keep everything else in this rule.
+   Both kinds keep everything else in this rule. **The kind sets the default music** (user,
+   2026-11-13): a Cozy game starts with Quiet Words' music (the toolbox default, nothing to
+   set); a Challenge game starts with livelier music, **Island Breeze** (`defaults: { music:
+   'island' }`), "not so sleepy". A game whose music belongs to it (The Wandering Box's
+   Clockmaker's Study) keeps its own. GameHub's Music choice and the player's own still win.
 10. **Sends nothing anywhere** and loads nothing from other servers while playing. Borrowed code,
     art and sounds are copied in, permissively licensed, and listed in `CREDITS.md`.
 11. **Has tests** that `npm test` runs, against a local copy of the toolbox (`HUB_DIR` or
@@ -114,6 +118,8 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
 
 ## 5. Log
 
+- 2026-11-13, version 5 (user): the kind sets the default music (rule 9): Cozy = Quiet Words'
+  music, Challenge = Island Breeze. Sort It (Challenge) uses Island Breeze.
 - 2026-11-13, version 4 (user): rule 9 says every game is **Cozy** or **Challenge** ("challenging
   but not hard and frustrating"); rule 13: every game and change is played in the phone preview
   on the computer before any phone; rule 4 names Sort It (always black) as a one-look game that
