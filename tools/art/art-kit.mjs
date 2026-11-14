@@ -233,7 +233,7 @@ const CATALOGUE = [
   },
   {
     game: 'sort-it',
-    name: 'Sort It (Pour)',
+    name: 'Sort It (Pour, Untangle)',
     repo: 'sort-it',
     path: '/sort-it/',
     tokens: ['--bg', '--ink', '--soft', '--panel-solid', '--line'],
@@ -243,6 +243,10 @@ const CATALOGUE = [
       { id: 'tool-undo', name: 'Undo tool (with undos left)', made: 'SVG arrow + text', capture: { steps: [['#play', 1200], ['#rules']], selector: '#undo' } },
       { id: 'tool-restart', name: 'Restart tool', made: 'SVG arrow + text', capture: { steps: [['#play', 1200], ['#rules']], selector: '#restart' } },
       { id: 'rules', name: 'Rules card', made: 'CSS', capture: { steps: [['#play', 1200], ['#rules'], ['.hub-help']], selector: '#rules .card' } },
+      { id: 'untangle-card', name: 'Untangle card on the launch page (chosen)', made: 'CSS', capture: { steps: [['#card-untangle']], selector: '#card-untangle' } },
+      { id: 'untangle-board', name: 'Untangle play screen (whole screen)', made: 'Three.js ropes, pegs, beam and rail over a code-drawn place (shared scenery.js)', capture: { steps: [['#card-untangle'], ['#play', 300], ['#untangle-rules', 6000]], selector: 'body', viewport: true }, scales: true, notes: 'Ropes: 3D tubes with a soft twist texture, 8 colours (red #e8453c, blue #2f7de1, yellow #f2b705, green #3bb273, purple #9b5de5, orange #ff7f11, cyan #16b7c4, pink #f15bb5). Wooden beam with brass knobs at the top, wooden rail with holes at the bottom; each peg is a wooden post with a cap in its rope\'s colour. The hole that would take a peg shows a yellow ring. Behind: one of 10 painted places (shared scenery.js), changing every 10 levels; night = the night painting with fireflies and warm light on the ropes (no filter).' },
+      { id: 'untangle-undo', name: 'Untangle Undo tool (on a dark chip)', made: 'SVG arrow + text', capture: { steps: [['#card-untangle'], ['#play', 300], ['#untangle-rules', 6000]], selector: '#u-undo' } },
+      { id: 'untangle-rules', name: 'Untangle rules card', made: 'CSS', capture: { steps: [['#card-untangle'], ['#play', 300], ['#untangle-rules', 6000], ['.hub-help']], selector: '#untangle-rules .card' }, notes: 'The Cut tool (scissors + "Cut · N") appears beside Restart from level 50.' },
     ],
   },
 ]

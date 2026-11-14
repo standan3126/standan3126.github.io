@@ -295,7 +295,7 @@ Repo `quiet_numbers`. Colours each look uses now (the page's theme tokens):
 | `mathbash-marked` | The marked test with its grade (whole screen) | CSS + text (✓ ✗ glyphs) | 390×844 | 1170×2532 | The grade letter is written in a handwriting font, red like a teacher's pencil. |
 | `mathbash-quiz-card` | Pop Quiz start card | CSS | 342×314 | 1026×942 |  |
 
-## Sort It (Pour)
+## Sort It (Pour, Untangle)
 
 Repo `sort-it`. Colours each look uses now (the page's theme tokens):
 
@@ -314,3 +314,7 @@ Repo `sort-it`. Colours each look uses now (the page's theme tokens):
 | `tool-undo` | Undo tool (with undos left) | SVG arrow + text | 133×52 | 399×156 |  |
 | `tool-restart` | Restart tool | SVG arrow + text | 132×52 | 396×156 |  |
 | `rules` | Rules card | CSS | 340×632 | 1020×1896 |  |
+| `untangle-card` | Untangle card on the launch page (chosen) | CSS | 358×113 | 1074×339 |  |
+| `untangle-board` | Untangle play screen (whole screen) | Three.js ropes, pegs, beam and rail over a code-drawn place (shared scenery.js) | 390×844 | 1170×2532 (scales) | Ropes: 3D tubes with a soft twist texture, 8 colours (red #e8453c, blue #2f7de1, yellow #f2b705, green #3bb273, purple #9b5de5, orange #ff7f11, cyan #16b7c4, pink #f15bb5). Wooden beam with brass knobs at the top, wooden rail with holes at the bottom; each peg is a wooden post with a cap in its rope's colour. The hole that would take a peg shows a yellow ring. Behind: one of 10 painted places (shared scenery.js), changing every 10 levels; night = the night painting with fireflies and warm light on the ropes (no filter). |
+| `untangle-undo` | Untangle Undo tool (on a dark chip) | SVG arrow + text | 150×52 | 450×156 |  |
+| `untangle-rules` | Untangle rules card | CSS | 340×665 | 1020×1995 | The Cut tool (scissors + "Cut · N") appears beside Restart from level 50. |
