@@ -24,6 +24,7 @@ Contract version: **5** (2026-11-13), for toolbox `shared/v1/`.
 | Pan and zoom | `shared/v1/panzoom.js` | Pinch, drag and wheel zoom for a board on a canvas. |
 | The book | `shared/v1/book.js`, `book.css` | Levels as pages of a puzzle book: six a page, arrows, Start in Play's spot (see `PATTERNS.md`). |
 | Rules button | `kit.js` `gameFrame({ onHelp })` | A ? under the gear while playing, for the game's rules. |
+| 3D | `shared/vendor/three-0.147.0/` | Three.js, unchanged (MIT, see `CREDITS.md`). Map `three` to it with an import map. |
 | Patterns | `shared/PATTERNS.md` | Game designs worth reusing, with where their code is. Look here before designing something new. |
 
 **Shared settings** (set on GameHub, changeable per game): `light`, `nightStart`, `nightEnd`,
@@ -126,7 +127,8 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
   may use the warm filter. Id `sort-it` reserved (Sort It, sorting games; Pour first).
 - 2026-11-13, version 3: rule 4 lets a game with one look (always at night) honour night with a
   warm amber blue-light filter instead of a second look. Id `escape` reserved (The Wandering
-  Box).
+  Box). Three.js 0.147.0 vendored, unchanged, at `shared/vendor/three-0.147.0/` (MIT, credited in
+  `CREDITS.md`) for 3D games.
 - 2026-10-30, version 2: rule 9 allows stakes inside a level (user: calm is not boring).
   Toolbox additions (v1, games without them unchanged; test-all passed): `tapToStart({ choices })`,
   `gameFrame({ onHelp })`, `book.js`/`book.css`, and `PATTERNS.md`. `tools/test-all.sh` now runs
