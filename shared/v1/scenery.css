@@ -1,0 +1,55 @@
+/* GameHub scenery (scenery.js): the painting covers its box; fireflies drift at night.
+   Only transform and opacity animate, so it's cheap on battery. */
+.hub-scene {
+  overflow: hidden;
+}
+.hub-scene > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scene-life {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scene-firefly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  animation: scene-wander var(--travel) ease-in-out var(--delay) infinite alternate;
+}
+.scene-firefly > div {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffb000;
+  box-shadow: 0 0 8px 3px rgba(255, 140, 0, 0.55);
+  animation: scene-glow var(--glow) ease-in-out var(--glow-delay) infinite alternate;
+}
+@keyframes scene-wander {
+  0% {
+    transform: translate(var(--x0), var(--y0));
+  }
+  50% {
+    transform: translate(var(--x1), var(--y1));
+  }
+  100% {
+    transform: translate(var(--x2), var(--y2));
+  }
+}
+@keyframes scene-glow {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-life {
+    display: none;
+  }
+}
