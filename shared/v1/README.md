@@ -27,7 +27,7 @@ launch page: see "The game frame" in `../CLAUDE.md` (private) for the rules.
 | `secret.js` | `hiddenUnlock()`: 5 quick taps + the family code reveal grown-up tools (set progress by hand) |
 | `sound/` | `Sound`: soft marimba notes, 7 nature sounds, gentle generated music (from Quiet Words), and music styles |
 | `sound/styles.js` | `STYLES`: music recipes made in Melody Garden (lullaby, Japanese garden, Celtic harp, rainy café, island, canyon flute). A game plays one with `sound.setStyle(style, dials)` + `sound.setMusic(true)` |
-| `sound/composer.js`, `sound/instruments.js` | The composer that plays a style live (never repeats) and its instruments: music box, kalimba, marimba, harp, koto, soft piano, pad, wooden flute, bass, soft drum, shaker, rattle, brushes |
+| `sound/composer.js`, `sound/instruments.js` | The composer that plays a style live (never repeats) and its instruments: music box, kalimba, marimba, harp, koto, soft piano, pad, wooden flute, bass, soft drum, shaker, rattle, brushes, glass bells, vibraphone (the last two for Prism, Hue Flow's music, 2026-11-25) |
 
 **Ideas, not just code:** `../PATTERNS.md` keeps the game designs worth reusing (the book, the
 back of the book, tap = pencil / drag = ink, dragging you can see, the rules page and the

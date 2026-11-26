@@ -145,6 +145,29 @@ const BASE_STYLES = [
       { id: 'bass', label: 'Bass', kind: 'bass', instrument: 'bass', octave: -2, hits: [0], level: 0.7 },
     ],
   },
+  {
+    // Hue Flow (Sort It, 2026-11-25): Hue Flow's music. Airy and
+    // slow: glass bells far apart, a vibraphone turning over gently, a soft pad underneath.
+    id: 'prism',
+    name: 'Prism',
+    icon: '🔮',
+    color: '#b8a6e0',
+    blurb: 'Glass bells and a soft pad, slow and airy',
+    tempo: 60,
+    meter: 4,
+    root: 64,
+    sunny: [0, 2, 4, 6, 7, 9, 11], // lydian: bright and floating
+    dreamy: MAJOR,
+    chords: [0, 4, 5, 3],
+    dials: { speed: 0.4, busy: 0.35, bright: 0.6, echo: 0.65, mood: 0 },
+    nature: {},
+    parts: [
+      { id: 'bells', label: 'Glass bells', kind: 'melody', instrument: 'glass', octave: 1, density: 0.3, free: true, phrase: 8 },
+      { id: 'vibes', label: 'Vibraphone', kind: 'arp', instrument: 'vibes', octave: 0, pattern: 'up', density: 0.3, level: 0.6 },
+      { id: 'pad', label: 'Soft pad', kind: 'chords', instrument: 'pad', octave: 0, level: 0.4 },
+      { id: 'drone', label: 'Low hum', kind: 'drone', instrument: 'pad', octave: -1, bars: 4, level: 0.35 },
+    ],
+  },
 ]
 
 // Songs from Melody Garden. Each: { id, name, from (a style id), dials, off (resting players),

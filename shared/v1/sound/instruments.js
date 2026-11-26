@@ -252,6 +252,40 @@ export const INSTRUMENTS = {
     },
   },
 
+  glass: {
+    name: 'Glass bells',
+    // Struck glass: a clear note with bell-like overtones that don't line up (2.76×, 5.4×), a
+    // soft start so it never pings, and a long shimmering fade.
+    play(ctx, out, { freq, when, vel }) {
+      const v = vary(vel) * 0.2
+      partial(ctx, out, freq, when, v, 3.2, 0.012)
+      partial(ctx, out, freq * 1.003, when, v * 0.5, 2.6, 0.012) // a slow beat between the two
+      partial(ctx, out, freq * 2.76, when, v * 0.16, 1.1, 0.008)
+      partial(ctx, out, freq * 5.4, when, v * 0.05, 0.4, 0.006)
+    },
+  },
+
+  vibes: {
+    name: 'Vibraphone',
+    // Soft mallets on metal bars, with the gentle wobble of the vibraphone's spinning fans.
+    play(ctx, out, { freq, when, vel, len }) {
+      const v = vary(vel) * 0.2
+      const ring = Math.max(1.4, Math.min(3.2, len + 1.2))
+      const wob = ctx.createGain()
+      wob.gain.value = 1
+      const lfo = ctx.createOscillator()
+      lfo.frequency.value = 4.6
+      const depth = gain(ctx, 0.22)
+      lfo.connect(depth).connect(wob.gain)
+      wob.connect(out)
+      lfo.start(when)
+      lfo.stop(when + ring + 0.1)
+      partial(ctx, wob, freq, when, v, ring, 0.005)
+      partial(ctx, wob, freq * 4, when, v * 0.12, 0.5, 0.003)
+      partial(ctx, wob, freq * 10, when, v * 0.02, 0.08, 0.002)
+    },
+  },
+
   bass: {
     name: 'Soft bass',
     play(ctx, out, { freq, when, vel, len }) {

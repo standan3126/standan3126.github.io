@@ -4,7 +4,7 @@ What GameHub gives every game, and what a game must do to plug in. Every game in
 it, and every change to the toolbox keeps it. If a game needs something the contract doesn't
 allow, change the contract first (and the toolbox with it), not just the game.
 
-Contract version: **5** (2026-11-13), for toolbox `shared/v1/`.
+Contract version: **6** (2026-11-25), for toolbox `shared/v1/`.
 
 ## 1. What GameHub gives every game
 
@@ -50,6 +50,9 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
    one look (The Wandering Box, always at night; Sort It, always black) may instead honour
    `panel.night` by laying a warm amber filter that cancels blue light over the whole screen
    (canvas and 3D scene included); the Settings panel, drawn above it, turns warm on its own.
+   **Colour-true games** (Hue Flow in Sort It, where the colours *are* the puzzle) never filter
+   or change the board's colours at night; only the frame around it (words, buttons, lines,
+   panel) turns warm.
 5. **Keep saved data under its own name.** All games share one web address, so they share one
    storage area. A game:
    - saves small values only through `gameStore('<id>')` (keys start with `<id>:`);
@@ -118,6 +121,10 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
 | `momahjong` | Momahjong | `momahjong` | `momahjong:*` (since 2026-10-28; everyone started over). The old `momajong` site's `jadeSanctuary_*` saves are left alone. |
 
 ## 5. Log
+
+- 2026-11-25, version 6 (user): rule 4 lets colour-true games keep the board's colours at night
+  (Hue Flow). v1 additions (no game sounds different): instruments `glass`, `vibes`; style
+  `prism` (Prism, Hue Flow's music), so every game's Music list now offers it.
 
 - 2026-11-13, version 5 (user): the kind sets the default music (rule 9): Cozy = Quiet Words'
   music, Challenge = Island Breeze. Sort It (Challenge) uses Island Breeze.
