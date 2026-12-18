@@ -181,6 +181,13 @@ const CATALOGUE = [
         made: 'SVG in code (ui/icons.tsx)',
         capture: { steps: [['.hub-play', 1800]], selector: 'button.tool', nth: k },
       })),
+      // Word Search, the second card (2026-11-28)
+      { id: 'game-card', name: 'Game card on the launch page (chosen)', made: 'CSS', capture: { selector: '.game-card[aria-checked="true"]' } },
+      { id: 'records-button', name: 'Records button', made: 'CSS + text', capture: { selector: '.records-link' } },
+      { id: 'records', name: 'Records page (whole screen)', made: 'CSS', capture: { steps: [['.records-link', 600]], selector: 'body', viewport: true } },
+      { id: 'search-board', name: 'Word Search board (whole screen)', made: 'CSS letters + SVG strokes and rings', capture: { steps: [['.game-card:nth-child(2)', 400], ['.hub-play', 2500]], selector: 'body', viewport: true }, notes: '14x14 letters on a soft panel over a painted place (random per board). Listed words found: highlighter strokes in 4 colours (--mark-1 to --mark-4). Bonus words: a plain ring in the text colour (near-black by day, amber at night), nothing filled.' },
+      { id: 'search-bonus-chip', name: 'Bonus words counter', made: 'SVG sparkle (ui/icons.tsx) + text', capture: { steps: [['.game-card:nth-child(2)', 400], ['.hub-play', 2500]], selector: '.bonus-chip' } },
+      { id: 'search-board-pick', name: 'Board tile on the Word Search Levels page', made: 'CSS', capture: { steps: [['.game-card:nth-child(2)', 400], ['.hub-play', 2500], ['.hub-corner', 600], ['.hub-levels', 800]], selector: '.board-pick' } },
     ],
   },
   {

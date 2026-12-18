@@ -75,3 +75,37 @@ gear); the rules sheet and clock in the game.*
   first time. Tap anywhere to close.
 - A stopwatch counts **only while the board is in full view**: not while the rules, Settings, an
   answer key or a done card cover it, nor when the app is hidden.
+
+## Bonus words: the dictionary as a score
+
+*From Quiet Words' Word Search (2026-11-28). Code: `quiet-words/src/modes/search-rules.ts`,
+`search-game.tsx`.*
+
+A puzzle with a fixed answer list gets a second, open-ended goal: **any other real word counts as
+a bonus word**, checked against the game's dictionary. The answer list finishes the level; the
+bonus count is the high score.
+
+- **One gesture does everything:** no mode buttons. On release: a listed word → marked in colour;
+  any other dictionary word → marked differently (a plain ring, nothing filled); anything else →
+  nothing happens at all.
+- Words inside words count (TALL is listed, TALLER is a bonus too).
+- The word shows briefly the right way round, even if it was swiped backwards.
+- Finding something again only shows it again: never a penalty.
+- **Records:** the most bonus words in one level is the high score, with the longest bonus word
+  and totals beside it.
+
+## Records: every game keeps score (2026-12-18)
+
+The user: "always be recording scores for all games in the capacity that makes sense for that
+game." Every game has a **Records ›** button right under its launch page's title, opening the same
+page: one box per game or card, a big **high score** at the top (the one number that matters most
+for that game) and a few plain rows under it (totals, bests). Home closes it.
+- **Count what the save already knows, from the start.** Levels reached, puzzles in the book,
+  pictures finished: shown back to day one (`atLeast` on first open). New counts start the day
+  they're added, and the page says so in one line.
+- **Honest, not pushy:** "on your own" (no help) counts beside the total, like the back of the
+  book; no streaks, no daily nudges, no leaderboards.
+- Pick high scores that reward skill: perfect levels (fewest moves), solved on your own, A grades,
+  most bonus words. Totals (arrows cleared, matches made) are for the pleasure of the number.
+- Code: `shared/v1/records.js` (`recordBook`, `recordsButton`, `showRecords`); Quiet Words'
+  Preact copy is `src/ui/records.tsx`.

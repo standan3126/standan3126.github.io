@@ -252,6 +252,89 @@ export const INSTRUMENTS = {
     },
   },
 
+  // --- Added 2026-11-13 for The Wandering Box's detective music (new instruments only) -------
+
+  pizzicato: {
+    name: 'Plucked strings',
+    // A plucked string: a bright buzz that darkens fast, low notes ringing a little longer.
+    play(ctx, out, { freq, when, vel }) {
+      const v = vary(vel) * 0.36
+      const ring = Math.min(0.9, 0.22 + 40 / freq)
+      const osc = ctx.createOscillator()
+      osc.type = 'sawtooth'
+      osc.frequency.value = freq
+      const tone = ctx.createBiquadFilter()
+      tone.type = 'lowpass'
+      tone.Q.value = 2
+      tone.frequency.setValueAtTime(Math.min(9000, freq * 7), when)
+      tone.frequency.exponentialRampToValueAtTime(Math.max(120, freq * 1.3), when + ring * 0.6)
+      const env = ctx.createGain()
+      env.gain.setValueAtTime(0, when)
+      env.gain.linearRampToValueAtTime(v, when + 0.004)
+      env.gain.exponentialRampToValueAtTime(0.0001, when + ring)
+      osc.connect(tone).connect(env).connect(out)
+      osc.start(when)
+      osc.stop(when + ring + 0.05)
+      click(ctx, out, when, Math.min(6000, freq * 4), v * 0.25, 0.01)
+    },
+  },
+
+  celesta: {
+    name: 'Celesta',
+    // A small bell-piano: a clear note with a soft high shimmer, gentler than the music box.
+    play(ctx, out, { freq, when, vel }) {
+      const v = vary(vel) * 0.26
+      partial(ctx, out, freq, when, v, 1.9, 0.003)
+      partial(ctx, out, freq * 2, when, v * 0.35, 0.8, 0.003)
+      partial(ctx, out, freq * 3.01, when, v * 0.12, 0.35, 0.002)
+      partial(ctx, out, freq * 4.2, when, v * 0.05, 0.15, 0.002)
+      click(ctx, out, when, Math.min(8000, freq * 3), v * 0.12, 0.006)
+    },
+  },
+
+  clarinet: {
+    name: 'Clarinet',
+    // A low, woody reed: mostly odd harmonics (a hollow square-ish tone), a soft breathy start
+    // and a slow vibrato once the note settles.
+    play(ctx, out, { freq, when, vel, len }) {
+      const v = vary(vel) * 0.12
+      const hold = Math.max(0.25, len)
+      const end = when + hold + 0.18
+      const tone = filter(ctx, 'lowpass', Math.min(3200, freq * 3.2))
+      const env = ctx.createGain()
+      env.gain.setValueAtTime(0, when)
+      env.gain.linearRampToValueAtTime(v, when + 0.07)
+      env.gain.setValueAtTime(v, when + hold)
+      env.gain.linearRampToValueAtTime(0, end)
+      tone.connect(env).connect(out)
+      const vib = ctx.createOscillator()
+      vib.frequency.value = 4.6
+      const vibDepth = ctx.createGain()
+      vibDepth.gain.setValueAtTime(0, when)
+      vibDepth.gain.linearRampToValueAtTime(freq * 0.004, when + Math.min(0.5, hold))
+      vib.connect(vibDepth)
+      for (const [type, mult, level] of [
+        ['square', 1, 0.55],
+        ['sine', 1, 0.5],
+        ['sine', 3, 0.12],
+      ]) {
+        const osc = ctx.createOscillator()
+        osc.type = type
+        osc.frequency.value = freq * mult
+        vibDepth.connect(osc.frequency)
+        osc.connect(gain(ctx, level)).connect(tone)
+        osc.start(when)
+        osc.stop(end + 0.05)
+      }
+      vib.start(when)
+      vib.stop(end + 0.05)
+      // A little breath at the start.
+      const air = filter(ctx, 'bandpass', Math.min(5000, freq * 4), 1.5)
+      air.connect(gain(ctx, v * 0.6)).connect(out)
+      burst(ctx, when, air, 0.08)
+    },
+  },
+
   glass: {
     name: 'Glass bells',
     // Struck glass: a clear note with bell-like overtones that don't line up (2.76×, 5.4×), a
@@ -283,6 +366,23 @@ export const INSTRUMENTS = {
       partial(ctx, wob, freq, when, v, ring, 0.005)
       partial(ctx, wob, freq * 4, when, v * 0.12, 0.5, 0.003)
       partial(ctx, wob, freq * 10, when, v * 0.02, 0.08, 0.002)
+    },
+  },
+
+  feltPiano: {
+    name: 'Felt piano',
+    // A piano with felt over the strings: round, hushed, a little woolly.
+    play(ctx, out, { freq, when, vel, len }) {
+      const v = vary(vel) * 0.28
+      const ring = Math.max(1, Math.min(3, len + 0.8))
+      const tone = filter(ctx, 'lowpass', Math.min(2200, freq * 2.5), 0.6)
+      tone.frequency.setValueAtTime(Math.min(3200, freq * 4), when)
+      tone.frequency.exponentialRampToValueAtTime(Math.min(1400, freq * 1.5), when + 0.6)
+      tone.connect(out)
+      partial(ctx, tone, freq, when, v, ring, 0.01)
+      partial(ctx, tone, freq * 2, when, v * 0.35, ring * 0.5, 0.01, 'triangle')
+      partial(ctx, tone, freq * 3, when, v * 0.12, ring * 0.3, 0.01)
+      click(ctx, out, when, Math.min(3000, freq * 2), v * 0.08, 0.015)
     },
   },
 

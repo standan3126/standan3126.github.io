@@ -146,7 +146,30 @@ const BASE_STYLES = [
     ],
   },
   {
-    // Hue Flow (Sort It, 2026-11-25): Hue Flow's music. Airy and
+    // The Wandering Box, box 1 (2026-11-13): Fable's music colour for the clockmaker's study.
+    // Plucked strings tick at clock pace; a celesta carries the tune and a low clarinet answers
+    // (the game brings them in as the box opens). A minor holds the music box's C, D, E, G.
+    id: 'clockmaker',
+    name: "Clockmaker's Study",
+    icon: '🕰️',
+    color: '#7f9fb5',
+    blurb: 'Plucked strings at clock pace, a celesta and a low clarinet',
+    tempo: 60,
+    meter: 4,
+    root: 57,
+    sunny: [0, 2, 3, 5, 7, 8, 10],
+    dreamy: DORIAN,
+    chords: [0, 5, 3, 4],
+    dials: { speed: 0.5, busy: 0.4, bright: 0.45, echo: 0.4, mood: 0 },
+    nature: { rain: 0.4 },
+    parts: [
+      { id: 'pizz', label: 'Plucked strings', kind: 'bass', instrument: 'pizzicato', octave: -1, hits: [0, 2, 4, 6], level: 0.9 },
+      { id: 'celesta', label: 'Celesta', kind: 'melody', instrument: 'celesta', octave: 1, density: 0.35 },
+      { id: 'clarinet', label: 'Clarinet', kind: 'melody', instrument: 'clarinet', octave: -1, density: 0.3, free: true, phrase: 8, level: 0.8 },
+    ],
+  },
+  {
+    // Hue Flow (Sort It, 2026-11-25): one of two pieces offered for the colour game. Airy and
     // slow: glass bells far apart, a vibraphone turning over gently, a soft pad underneath.
     id: 'prism',
     name: 'Prism',
@@ -166,6 +189,29 @@ const BASE_STYLES = [
       { id: 'vibes', label: 'Vibraphone', kind: 'arp', instrument: 'vibes', octave: 0, pattern: 'up', density: 0.3, level: 0.6 },
       { id: 'pad', label: 'Soft pad', kind: 'chords', instrument: 'pad', octave: 0, level: 0.4 },
       { id: 'drone', label: 'Low hum', kind: 'drone', instrument: 'pad', octave: -1, bars: 4, level: 0.35 },
+    ],
+  },
+  {
+    // Hue Flow (Sort It, 2026-11-25): the second piece offered. A little more movement: felt
+    // piano tune, vibraphone chords, a soft bass and light brushes.
+    id: 'watercolor',
+    name: 'Watercolor',
+    icon: '🎨',
+    color: '#9cc9d8',
+    blurb: 'Felt piano and vibraphone with a gentle step',
+    tempo: 76,
+    meter: 4,
+    root: 60,
+    sunny: MAJOR,
+    dreamy: DORIAN,
+    chords: [0, 5, 3, 4],
+    dials: { speed: 0.5, busy: 0.45, bright: 0.5, echo: 0.45, mood: 0 },
+    nature: {},
+    parts: [
+      { id: 'tune', label: 'Felt piano', kind: 'melody', instrument: 'feltPiano', octave: 1, density: 0.45 },
+      { id: 'vibes', label: 'Vibraphone chords', kind: 'chords', instrument: 'vibes', octave: 0, size: 3, hits: [0, 5], level: 0.6 },
+      { id: 'bass', label: 'Bass', kind: 'bass', instrument: 'bass', octave: -2, hits: [0, 3], level: 0.8 },
+      { id: 'brushes', label: 'Brushes', kind: 'beat', instrument: 'brushes', pattern: [0, 0, 0.6, 0.3, 0, 0, 0.6, 0.3], level: 0.6 },
     ],
   },
 ]

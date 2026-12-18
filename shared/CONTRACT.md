@@ -4,7 +4,7 @@ What GameHub gives every game, and what a game must do to plug in. Every game in
 it, and every change to the toolbox keeps it. If a game needs something the contract doesn't
 allow, change the contract first (and the toolbox with it), not just the game.
 
-Contract version: **6** (2026-11-25), for toolbox `shared/v1/`.
+Contract version: **7** (2026-12-18), for toolbox `shared/v1/`.
 
 ## 1. What GameHub gives every game
 
@@ -93,6 +93,13 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
     opened through the game's local server, e.g. `npm run serve`) before it is published or put
     on any phone. Nothing reaches a phone that hasn't been tried there.
 
+14. **Records its scores** (user, 2026-12-18: "always be recording scores for all games in the
+    capacity that makes sense for that game"). Scores are saved from the game's first build, in
+    `records.js` (`<id>:records`), and shown on the Records page (**Records ›** right under the
+    launch page's title). The brief says what a score is for this game. Games whose brief says
+    "no scores" (Calm Bubbles, Melody Garden) are left out. Quiet Words has the same page in its
+    own code (Preact), saving in its progress.
+
 ## 3. How the toolbox changes
 
 - **Fixes and additions** go in `shared/v1/`, as long as no game looks, sounds or saves
@@ -122,9 +129,13 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
 
 ## 5. Log
 
+- 2026-12-18, version 7 (user): rule 14, every game records its scores. v1 addition:
+  `records.js` + `records.css` (no game changes until it imports them). First users: Arrowhead,
+  Sort It, Quiet Numbers, Love To Color, Momahjong.
 - 2026-11-25, version 6 (user): rule 4 lets colour-true games keep the board's colours at night
-  (Hue Flow). v1 additions (no game sounds different): instruments `glass`, `vibes`; style
-  `prism` (Prism, Hue Flow's music), so every game's Music list now offers it.
+  (Hue Flow). v1 additions (no game sounds different): instruments `glass`, `vibes`,
+  `feltPiano`; styles `prism` (Prism) and `watercolor` (Watercolor), offered for Hue Flow, so
+  every game's Music list now shows them.
 
 - 2026-11-13, version 5 (user): the kind sets the default music (rule 9): Cozy = Quiet Words'
   music, Challenge = Island Breeze. Sort It (Challenge) uses Island Breeze.
@@ -132,6 +143,9 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
   but not hard and frustrating"); rule 13: every game and change is played in the phone preview
   on the computer before any phone; rule 4 names Sort It (always black) as a one-look game that
   may use the warm filter. Id `sort-it` reserved (Sort It, sorting games; Pour first).
+- 2026-11-13 (v1 additions, no game changes; test-all passed, Quiet Words' timing tests pass
+  alone): instruments `pizzicato`, `celesta`, `clarinet` and the style `clockmaker` ("Clockmaker's
+  Study", The Wandering Box's box 1 music), so every game's Music list now offers it.
 - 2026-11-13, version 3: rule 4 lets a game with one look (always at night) honour night with a
   warm amber blue-light filter instead of a second look. Id `escape` reserved (The Wandering
   Box). Three.js 0.147.0 vendored, unchanged, at `shared/vendor/three-0.147.0/` (MIT, credited in
