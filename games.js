@@ -80,4 +80,13 @@ self.GAMES = [
     color: '#9bb7d4',
     status: 'ready',
   },
+  {
+    id: 'stitch-by-stitch',
+    name: 'Stitch by Stitch',
+    path: '/stitchbystitch/',
+    blurb: 'Cross stitch on real-looking cloth, printed or counted.',
+    icon: '🧵',
+    color: '#c98b8f',
+    status: 'ready',
+  },
 ]

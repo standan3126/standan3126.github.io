@@ -50,7 +50,7 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
    one look (The Wandering Box, always at night; Sort It, always black) may instead honour
    `panel.night` by laying a warm amber filter that cancels blue light over the whole screen
    (canvas and 3D scene included); the Settings panel, drawn above it, turns warm on its own.
-   **Colour-true games** (Hue Flow in Sort It, where the colours *are* the puzzle) never filter
+   **Colour-true games** (Hue Flow in Sort It, where the colours *are* the puzzle; the cloth and floss in Stitch by Stitch) never filter
    or change the board's colours at night; only the frame around it (words, buttons, lines,
    panel) turns warm.
 5. **Keep saved data under its own name.** All games share one web address, so they share one
@@ -126,9 +126,12 @@ toolbox defaults → the game's defaults → changed on GameHub → changed in t
 | `escape` | The Wandering Box (workshop, not launched) | `escape` (to be made) | `escape:*` |
 | `sort-it` | Sort It (Pour) | `sort-it` | `sort-it:*` (`pour`: level reached, best result per level, the level being played; `seen-rules`; `my-settings`) |
 | `momahjong` | Momahjong | `momahjong` | `momahjong:*` (since 2026-10-28; everyone started over). The old `momajong` site's `jadeSanctuary_*` saves are left alone. |
+| `stitch-by-stitch` | Stitch by Stitch (cross stitch) | `stitchbystitch` | `stitch-by-stitch:*` (`wip:<pattern>:<way>`, `done:<time>`, `mine:<pattern>` photo and blank-cloth patterns, `records`, `my-settings`, `seen-help`) |
 
 ## 5. Log
 
+- 2026-12-22: id `stitch-by-stitch` added (cross stitch, Cozy, Quiet Words' music). A colour-true game
+  (rule 4): its cloth and floss keep their colours at night, everything around them turns warm.
 - 2026-12-18, version 7 (user): rule 14, every game records its scores. v1 addition:
   `records.js` + `records.css` (no game changes until it imports them). First users: Arrowhead,
   Sort It, Quiet Numbers, Love To Color, Momahjong.

@@ -61,6 +61,7 @@ Repo `standan3126.github.io`. Colours each look uses now (the page's theme token
 | `game-icon-love-to-color` | Love To Color's icon on the start page | emoji (games.js) | 64×64 | 192×192 | Emoji look different on every phone and are coloured (blue at night). Top pick to replace. |
 | `game-icon-arrowhead` | Arrowhead's icon on the start page | emoji (games.js) | 64×64 | 192×192 | Emoji look different on every phone and are coloured (blue at night). Top pick to replace. |
 | `game-icon-quiet-numbers` | Quiet Numbers's icon on the start page | emoji (games.js) | 64×64 | 192×192 | Emoji look different on every phone and are coloured (blue at night). Top pick to replace. |
+| `game-icon-stitch-by-stitch` | Stitch by Stitch's icon on the start page | emoji (games.js) | 64×64 | 192×192 | Emoji look different on every phone and are coloured (blue at night). Top pick to replace. |
 | `start-play` | Play link on a game card | CSS | 324×48 | 972×144 |  |
 
 ## Shared frame and buttons (every game)
@@ -318,3 +319,37 @@ Repo `sort-it`. Colours each look uses now (the page's theme tokens):
 | `untangle-board` | Untangle play screen (whole screen) | Three.js ropes, pegs, beam and rail over a code-drawn place (shared scenery.js) | 390×844 | 1170×2532 (scales) | Ropes: 3D tubes with a soft twist texture, 8 colours (red #e8453c, blue #2f7de1, yellow #f2b705, green #3bb273, purple #9b5de5, orange #ff7f11, cyan #16b7c4, pink #f15bb5). Wooden beam with brass knobs at the top, wooden rail with holes at the bottom; each peg is a wooden post with a cap in its rope's colour. The hole that would take a peg shows a yellow ring. Behind: one of 10 painted places (shared scenery.js), changing every 10 levels; night = the night painting with fireflies and warm light on the ropes (no filter). |
 | `untangle-undo` | Untangle Undo tool (on a dark chip) | SVG arrow + text | 150×52 | 450×156 |  |
 | `untangle-rules` | Untangle rules card | CSS | 340×665 | 1020×1995 | The Cut tool (scissors + "Cut · N") appears beside Restart from level 50. |
+
+## Stitch by Stitch
+
+Repo `stitchbystitch`. Colours each look uses now (the page's theme tokens):
+
+| Token | Day | Night |
+|---|---|---|
+| `--hub-bg` | #e9e0cc | #1a0e06 |
+| `--hub-ink` | #33291f | #ffcf9a |
+| `--hub-soft` | #71614e | #c98f5a |
+| `--hub-panel` | #fbf6ea | #2a180c |
+| `--hub-accent` | #a3283a | #c4562a |
+| `--hub-line` | rgba(70, 45, 20, .18) | rgba(255, 180, 106, .22) |
+| `--table` | #cdbb9d | #23140a |
+| `--mark` | #b5721a | #e8913f |
+
+| Id | What | Made of now | On screen (CSS px) | Draw at | Notes |
+|---|---|---|---|---|---|
+| `title` | The game's name, stitched | drawn in code on a canvas (main.js drawTitle, the game's own floss) | 350×206 | 1050×618 (scales) |  |
+| `hoop-card` | The piece in progress (launch page) | CSS + the piece drawn in code | 358×138 | 1074×414 | Shows an empty hoop when nothing is on the go. |
+| `door-gallery` | Gallery button (launch page) | CSS + a small picture drawn in code | 113×98 | 339×294 |  |
+| `door-sewing-box` | Sewing box button (launch page) | CSS + a small picture drawn in code | 113×98 | 339×294 |  |
+| `door-make-your-own` | Make your own button (launch page) | CSS + a small picture drawn in code | 113×98 | 339×294 |  |
+| `pattern-card` | A pattern in the book | CSS + the pattern sewn in code | 173×219 | 519×657 | 28 patterns, drawn as SVG in tools/designs.mjs and turned into charts. A new one is a chart, not a picture: one colour a square, in DMC numbers. |
+| `cloth` | Printed play screen (whole screen) | canvas: Aida, floss, needle and hoop drawn in code (materials.js) | 390×844 | 1170×2532 (scales) | Colour-true (contract rule 4): cloth and floss keep their colours at night; the frame turns warm. 8 Aida colours, 5 hoop shapes, 5 hoop finishes, 5 needles, 489 DMC colours. |
+| `counted` | Counted play screen (whole screen) | canvas: paper chart above, blank cloth below | 390×844 | 1170×2532 (scales) |  |
+| `tool-needle` | Needle tool | SVG in code (ui.js ICONS) + text | 63×52 | 189×156 |  |
+| `tool-unpick` | Unpick tool | SVG in code (ui.js ICONS) + text | 63×52 | 189×156 |  |
+| `tool-pen` | Mark tool | SVG in code (ui.js ICONS) + text | 63×52 | 189×156 |  |
+| `tool-find` | Find tool | SVG in code (ui.js ICONS) + text | 63×52 | 189×156 |  |
+| `tool-back` | Turn over tool | SVG in code (ui.js ICONS) + text | 63×52 | 189×156 |  |
+| `tool-look` | Finish / Look over tool | SVG in code (ui.js ICONS) + text | 63×52 | 189×156 |  |
+| `floss` | One floss in the strip | CSS + a chart symbol | 60×68 | 180×204 |  |
+| `gallery` | The gallery wall (whole screen) | CSS, 5 wall colours | 390×844 | 1170×2532 | Not on this sheet: basin and iron (finishing.js), skein, scissors and needle's eye (bench.js), show ribbons in blue, red and white (main.js rosette). All drawn in code. |
